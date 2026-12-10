@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Praneet S | Aspiring Full Stack Developer</title>
+<meta name="claude:search" content="Personal portfolio of Praneet S, a computer science engineering student from Namakkal. Visitors see education, skills, internship, certifications and contact details in a dark bento-grid layout with aurora background, glass cards and a light mode toggle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.263.1/dist/umd/lucide-react.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const {motion,AnimatePresence}=window.Motion||window.FramerMotion;
+const L=window.lucideReact||{};
+const [Mail, Phone, MapPin, Sun, Moon, Menu, X, ArrowUp, ArrowUpRight, Code2, Database, Layout, Brain, Clock, Shuffle, Users, Award, Briefcase, GraduationCap, Send, Download, Rocket, Sparkles, FolderPlus]=["Mail","Phone","MapPin","Sun","Moon","Menu","X","ArrowUp","ArrowUpRight","Code2","Database","Layout","Brain","Clock","Shuffle","Users","Award","Briefcase","GraduationCap","Send","Download","Rocket","Sparkles","FolderPlus"].map(n=>L[n]||(()=>null));
+
+
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap');
+:root{--bg:#04050d;--bg2:#0a0e28;--ink:#eef0ff;--mute:#9ea4cf;--glass:rgba(255,255,255,.055);--line:rgba(139,111,255,.32);--v:#8b5cf6;--b:#38bdf8;--g:linear-gradient(110deg,#a78bfa,#6366f1 45%,#38bdf8);box-sizing:border-box}
+:root[data-theme="light"]{--bg:#f2f3ff;--bg2:#dfe3ff;--ink:#11132b;--mute:#52578a;--glass:rgba(255,255,255,.75);--line:rgba(99,102,241,.38)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.aur{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:dr 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-8vw;background:#6d28d9}
+.aur i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:20vh;background:#0ea5e9;animation-delay:-6s}
+.aur i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-14vw;background:#4338ca;animation-delay:-11s}
+:root[data-theme="light"] .aur i{opacity:.28}
+@keyframes dr{to{transform:translate(6vw,5vh) scale(1.15)}}
+.spot{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(139,92,246,.17),transparent 62%)}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:7px 8px 7px 18px;border-radius:99px;background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 0 28px rgba(139,92,246,.25);max-width:calc(100vw - 20px)}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;margin-right:8px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:2px}
+.links a{font-size:13.5px;color:var(--mute);padding:7px 11px;border-radius:99px;transition:.2s}
+.links a:hover{color:var(--ink);background:var(--glass)}
+.ib{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.menu{display:none}
+@media(max-width:900px){.menu{display:grid}.links{position:absolute;top:56px;left:0;right:0;flex-direction:column;padding:12px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);display:none}.links.open{display:flex}}
+main{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;padding:110px 0 50px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hi{font-size:clamp(20px,3vw,30px);color:var(--mute);font-family:'Bricolage Grotesque';font-weight:600}
+.big{font-size:clamp(58px,13vw,150px);font-weight:800;letter-spacing:-3px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.sub{font-size:clamp(18px,2.4vw,24px);margin:10px 0 4px}
+.type{color:var(--b);font-weight:700;min-height:30px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--b);margin-left:3px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 20px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 26px rgba(139,92,246,.6)}
+.btn.p{background:var(--g);border:0;color:#fff}
+.stage{position:relative;width:min(330px,76vw);aspect-ratio:.82;margin:auto;perspective:900px}
+.photo{position:absolute;inset:0;border-radius:36px;padding:3px;background:conic-gradient(from var(--a,0deg),#8b5cf6,#38bdf8,#6366f1,#8b5cf6);animation:sp 7s linear infinite;transform:rotateY(-10deg) rotateX(5deg);box-shadow:0 30px 70px rgba(99,102,241,.45)}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes sp{to{--a:360deg}}
+.photo div{width:100%;height:100%;border-radius:33px;background:radial-gradient(circle at 30% 20%,rgba(139,92,246,.55),var(--bg2));display:grid;place-items:center;text-align:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:92px}
+.photo small{display:block;font:500 13px Figtree;color:var(--mute)}
+.chip{position:absolute;padding:9px 14px;border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);font-weight:700;font-size:14px;box-shadow:0 0 20px rgba(56,189,248,.35);animation:fy 5s ease-in-out infinite}
+@keyframes fy{50%{transform:translateY(-14px)}}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin-bottom:60px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:46px;width:max-content;animation:mqa 26s linear infinite;font-family:'Bricolage Grotesque';font-size:26px;font-weight:800;color:var(--mute)}
+@keyframes mqa{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-flow:dense;padding-bottom:90px}
+.card{position:relative;overflow:hidden;grid-column:span 6;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:26px;scroll-margin-top:90px;transition:border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--b);box-shadow:0 0 30px rgba(56,189,248,.25)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--x,50%) var(--y,0%),rgba(56,189,248,.17),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover:before{opacity:1}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}.r2{grid-row:span 2}
+@media(max-width:860px){.card,.s7,.s5{grid-column:span 12}.r2{grid-row:auto}}
+.card h2{font-size:30px;margin-bottom:14px}
+.card h3{font-size:19px}
+.mute{color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#fff;margin-bottom:12px}
+.tag{display:inline-block;padding:3px 12px;margin:6px 8px 0 0;border-radius:99px;font-size:13px;border:1px solid var(--line);color:var(--b)}
+.lead{font-size:clamp(18px,2.2vw,22px)}
+.ed{border-left:2px solid var(--v);padding:2px 0 2px 16px;margin-bottom:18px;position:relative}
+.ed:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--b);box-shadow:0 0 12px var(--b)}
+.grp{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.grp:last-child{border:0}
+.grp .ico{margin:0;flex-shrink:0}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:26px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+input,textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;margin-bottom:10px}
+input:focus,textarea:focus,.btn:focus-visible,.ib:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+footer{border-top:1px solid var(--line);text-align:center;padding:28px 20px;color:var(--mute);font-size:14px}
+.top{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--bg2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:70;background:var(--bg2);border:1px solid var(--line);padding:12px 18px;border-radius:16px;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+`;
+
+/* ---- Content: edit here (from the uploaded resume) ---- */
+const ME = { name: "Praneet S", email: "2024010005@selvamtech.edu.in", phone: "9514502505", place: "Namakkal, Tamil Nadu" };
+const RESUME_URL = "";   // paste your hosted resume link here
+const SOCIALS = [];      // e.g. [{label:"GitHub", url:"https://..."}]
+const PROJECTS = [];     // e.g. [{title:"", desc:"", tech:["React"], link:""}]
+const NAV = ["About", "Education", "Skills", "Experience", "Certifications", "Projects", "Contact"];
+const STACK = ["Python", "HTML", "CSS", "JavaScript", "React", "Node.js", "Express.js", "MySQL", "MongoDB"];
+
+const Card = ({ id, cls = "", d = 0, children }) => (
+  <motion.section id={id} className={"card " + cls}
+    initial={{ opacity: 0, y: 40, scale: .97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, margin: "-50px" }} transition={{ duration: .6, delay: d }}
+    onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", e.clientX - r.left + "px"); e.currentTarget.style.setProperty("--y", e.clientY - r.top + "px"); }}>
+    {children}
+  </motion.section>
+);
+
+function Typing({ words }) {
+  const [i, setI] = useState(0), [t, setT] = useState(""), [del, setDel] = useState(false);
+  useEffect(() => {
+    const w = words[i], id = setTimeout(() => {
+      if (!del) { setT(w.slice(0, t.length + 1)); if (t.length + 1 === w.length) setTimeout(() => setDel(true), 1200); }
+      else { setT(w.slice(0, t.length - 1)); if (t.length - 1 === 0) { setDel(false); setI((i + 1) % words.length); } }
+    }, del ? 40 : 85);
+    return () => clearTimeout(id);
+  }, [t, del, i]);
+  return <div className="type">{t}<span className="caret" /></div>;
+}
+
+function Portfolio() {
+  const [theme, setTheme] = useState("dark"), [open, setOpen] = useState(false), [showTop, setShowTop] = useState(false), [toast, setToast] = useState("");
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    const sc = () => setShowTop(window.scrollY > 500);
+    const mv = e => { const s = document.documentElement.style; s.setProperty("--mx", e.clientX + "px"); s.setProperty("--my", e.clientY + "px"); };
+    window.addEventListener("scroll", sc); window.addEventListener("mousemove", mv);
+    return () => { window.removeEventListener("scroll", sc); window.removeEventListener("mousemove", mv); };
+  }, []);
+  const say = m => { setToast(m); setTimeout(() => setToast(""), 3500); };
+  const resume = () => RESUME_URL ? window.open(RESUME_URL, "_blank", "noopener") : say("Resume link not added yet. Set RESUME_URL in the code.");
+  const send = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    window.location.href = `mailto:${ME.email}?subject=${encodeURIComponent("Portfolio message from " + f.get("n"))}&body=${encodeURIComponent(f.get("m") + "\n\nReply to: " + f.get("e"))}`;
+    say("Opening your email app…");
+  };
+  return (<>
+    <style>{CSS}</style>
+    <div className="aur"><i /><i /><i /></div><div className="spot" />
+    <nav>
+      <a href="#top" className="logo">PS</a>
+      <div className={"links" + (open ? " open" : "")}>{NAV.map(n => <a key={n} href={"#" + n.toLowerCase()} onClick={() => setOpen(false)}>{n}</a>)}</div>
+      <button className="ib" aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
+      <button className="ib menu" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X size={17} /> : <Menu size={17} />}</button>
+    </nav>
+
+    <main>
+      <header id="top" className="hero">
+        <div>
+          <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9 }}>
+            <span className="hi">Hi, I'm</span><br /><span className="big">Praneet S</span>
+          </motion.h1>
+          <p className="sub">Aspiring Full Stack Developer</p>
+          <Typing words={["Computer Science Engineering Student", "Full Stack Developer", "Technology Enthusiast"]} />
+          <div className="row">
+            <a className="btn p" href="#projects"><Rocket size={18} />Explore My Work</a>
+            <button className="btn" onClick={resume}><Download size={18} />Download Resume</button>
+            <a className="btn" href="#contact"><Send size={18} />Contact Me</a>
+          </div>
+          <div className="row">
+            <a className="ib" href={"mailto:" + ME.email} aria-label="Email"><Mail size={17} /></a>
+            <a className="ib" href={"tel:" + ME.phone} aria-label="Phone"><Phone size={17} /></a>
+            {SOCIALS.map(s => <a key={s.url} className="btn" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}<ArrowUpRight size={16} /></a>)}
+          </div>
+        </div>
+        <motion.div className="stage" initial={{ opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, type: "spring" }}>
+          <div className="photo"><div><span>PS<small>Add your photo here</small></span></div></div>
+          <span className="chip" style={{ left: "-12%", top: "10%" }}>Python</span>
+          <span className="chip" style={{ right: "-10%", top: "34%", animationDelay: "1s" }}>MongoDB</span>
+          <span className="chip" style={{ left: "-6%", bottom: "12%", animationDelay: "2s" }}>React</span>
+        </motion.div>
+      </header>
+
+      <div className="mq" aria-hidden="true"><div>{[...STACK, ...STACK].map((s, i) => <span key={i}>{s}</span>)}</div></div>
+
+      <div className="bento">
+        <Card id="about" cls="s7">
+          <h2>About me</h2>
+          <p className="lead" style={{ margin: 0 }}>Computer Science Engineering student with a strong interest in software development and problem-solving. Quick learner with good communication and teamwork skills. Eager to learn new technologies and contribute to the growth of the organization.</p>
+        </Card>
+
+        <Card id="education" cls="s5 r2" d={.1}>
+          <h2>Education</h2>
+          {[["B.E. Computer Science and Engineering", "Selvam College of Technology, Namakkal", "CGPA: 8.09", "2024 – 2028"],
+            ["HSC", "Bharathi Matric Higher Secondary School, Thammampatty", "Percentage: 73.83%", "2024"],
+            ["SSLC", "Bharathi Matric Higher Secondary School, Thammampatty", "Percentage: 50.6%", "2022"]].map(([t, s, sc, y]) =>
+            <div className="ed" key={t}><GraduationCap size={20} color="#38bdf8" /><h3>{t}</h3><div className="mute">{s}</div><span className="tag">{sc}</span><span className="tag">{y}</span></div>)}
+        </Card>
+
+        <Card id="skills" cls="s7" d={.1}>
+          <h2>Technical skills</h2>
+          {[[Code2, "Programming languages", ["Python"]], [Layout, "Frontend", ["HTML"]], [Database, "Databases", ["MySQL", "MongoDB"]]].map(([I, t, l]) =>
+            <div className="grp" key={t}><div className="ico"><I size={22} /></div><div><h3>{t}</h3>{l.map(s => <span className="tag" key={s}>{s}</span>)}</div></div>)}
+        </Card>
+
+        <Card cls="s5" d={.1}>
+          <h2>Soft skills</h2>
+          {[[Brain, "Problem Solving"], [Clock, "Time Management"], [Shuffle, "Adaptability"], [Users, "Teamwork"]].map(([I, t]) =>
+            <div className="grp" key={t}><div className="ico"><I size={20} /></div><b>{t}</b></div>)}
+        </Card>
+
+        <Card id="experience" cls="s7" d={.1}>
+          <div className="ico"><Briefcase size={22} /></div>
+          <h2 style={{ marginBottom: 6 }}>Full Stack Development</h2>
+          <div style={{ color: "var(--b)", fontWeight: 700 }}>Dev Technology Solutions, Salem</div>
+          <span className="tag" style={{ marginLeft: 0 }}>01/06/2026 – 31/06/2026</span>
+          <p className="mute">Aspiring Full Stack Developer with knowledge of HTML, CSS, JavaScript, React, Node.js, Express.js and MongoDB. Eager to apply my skills.</p>
+        </Card>
+
+        <Card id="certifications" cls="s5" d={.1}>
+          <h2>Certifications</h2>
+          {["10 Days Internship on Python", "15 Days Internship on Flutter", "5 Days Value Added Course on MongoDB"].map(c =>
+            <div className="grp" key={c}><div className="ico"><Award size={20} /></div><b>{c}</b></div>)}
+        </Card>
+
+        <Card id="projects" cls="s12">
+          <h2>Projects</h2>
+          {PROJECTS.length === 0
+            ? <div className="empty"><FolderPlus size={38} color="#8b5cf6" /><h3 style={{ margin: "10px 0 4px" }}>Projects are on the way</h3><p className="mute" style={{ margin: 0 }}>My first projects will appear here.</p></div>
+            : <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>{PROJECTS.map(p => <div key={p.title} className="empty" style={{ textAlign: "left" }}><h3>{p.title}</h3><p className="mute">{p.desc}</p>{(p.tech || []).map(t => <span className="tag" key={t}>{t}</span>)}{p.link && <p><a href={p.link} target="_blank" rel="noopener noreferrer" style={{ color: "var(--b)" }}>View project</a></p>}</div>)}</div>}
+        </Card>
+
+        <Card id="contact" cls="s12">
+          <div className="two">
+            <div>
+              <h2>Let's talk</h2>
+              {[[Mail, ME.email, "mailto:" + ME.email], [Phone, ME.phone, "tel:" + ME.phone], [MapPin, ME.place, null]].map(([I, v, h]) =>
+                <div className="grp" key={v}><div className="ico"><I size={20} /></div><div style={{ overflowWrap: "anywhere" }}>{h ? <a href={h}>{v}</a> : v}</div></div>)}
+            </div>
+            <form onSubmit={send}>
+              <input name="n" placeholder="Your name" required aria-label="Your name" />
+              <input name="e" type="email" placeholder="Your email" required aria-label="Your email" />
+              <textarea name="m" rows="5" placeholder="Your message" required aria-label="Your message" />
+              <button className="btn p" type="submit"><Send size={18} />Send message</button>
+            </form>
+          </div>
+        </Card>
+      </div>
+    </main>
+
+    <footer>© 2026 Praneet S · Computer Science Engineering Student · Namakkal, Tamil Nadu</footer>
+    <AnimatePresence>
+      {showTop && <motion.button className="ib top" aria-label="Back to top" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={17} /></motion.button>}
+      {toast && <motion.div className="toast" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{toast}</motion.div>}
+    </AnimatePresence>
+  </>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Portfolio/>);
+</script></body></html>
